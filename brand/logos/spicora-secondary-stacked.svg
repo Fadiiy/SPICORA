@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none">
+  <g transform="translate(88, 14)">
+    <rect width="64" height="64" rx="14" fill="#183B2B"/>
+    <circle cx="32" cy="32" r="23" stroke="#C99A36" stroke-width="1.5" stroke-opacity="0.75"/>
+    <path d="M32 13C32 13 42 22 42 32C42 42 32 51 32 51C32 51 22 42 22 32C22 22 32 13 32 13Z" stroke="#F8F5EE" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M13 32C13 32 22 22 32 22C42 22 51 32 51 32C51 32 42 42 32 42C22 42 13 32 13 32Z" stroke="#C99A36" stroke-width="1.75" stroke-linejoin="round"/>
+    <circle cx="32" cy="32" r="4" fill="#C99A36"/>
+  </g>
+  <text x="120" y="114" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="30" font-weight="700" letter-spacing="6" fill="#183B2B">SPICORA</text>
+  <line x1="65" y1="124" x2="175" y2="124" stroke="#C99A36" stroke-width="1"/>
+  <text x="120" y="140" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="500" letter-spacing="2.4" fill="#79563C">THE ART OF PURE FLAVORS</text>
+</svg>

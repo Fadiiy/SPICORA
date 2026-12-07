@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+apps/api/dist/
+apps/web/dist/
+
+# Environment variables (NEVER commit real secrets)
+.env
+.env.local
+.env.development
+.env.staging
+.env.production
+apps/api/.env
+apps/web/.env
+
+# Local database & uploads
+.pglite-data/
+apps/api/.pglite-data/
+apps/api/uploads/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 560" fill="none">
+  <!-- 50g Apothecary Glass Jar Label Concept -->
+  <rect width="420" height="560" rx="18" fill="#F8F5EE" stroke="#183B2B" stroke-width="3"/>
+  <rect x="14" y="14" width="392" height="532" rx="12" stroke="#C99A36" stroke-width="1.2"/>
+  <rect x="14" y="14" width="392" height="86" rx="12" fill="#183B2B"/>
+  <text x="210" y="54" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="24" font-weight="700" letter-spacing="5" fill="#F8F5EE">SPICORA</text>
+  <text x="210" y="78" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" letter-spacing="2.2" fill="#C99A36">THE ART OF PURE FLAVORS</text>
+  <rect x="145" y="116" width="130" height="24" rx="12" fill="#E9DDC8"/>
+  <text x="210" y="132" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#183B2B">WHOLE SPICES</text>
+  <text x="210" y="176" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="26" font-weight="700" fill="#10291F">[PRODUCT_NAME_EN]</text>
+  <text x="210" y="204" text-anchor="middle" font-family="Cairo, Arial, sans-serif" font-size="20" font-weight="600" fill="#79563C">[اسم_المنتج_بالعربية]</text>
+  <circle cx="210" cy="252" r="30" fill="#183B2B"/>
+  <text x="210" y="258" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="700" fill="#F8F5EE">50g</text>
+  <line x1="36" y1="302" x2="384" y2="302" stroke="#E9DDC8" stroke-width="1.5"/>
+  <text x="36" y="326" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#183B2B">INGREDIENTS:</text>
+  <text x="36" y="344" font-family="Inter, sans-serif" font-size="10" fill="#333">[100% Pure Ingredient Placeholder — No Additives]</text>
+  <text x="36" y="370" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#183B2B">STORAGE:</text>
+  <text x="36" y="388" font-family="Inter, sans-serif" font-size="10" fill="#333">Store in a cool, dry place away from direct sunlight.</text>
+  <text x="36" y="416" font-family="Inter, sans-serif" font-size="9.5" fill="#79563C">MFD: [MFD_PLACEHOLDER]  |  EXP: [EXP_PLACEHOLDER]</text>
+  <text x="36" y="434" font-family="Inter, sans-serif" font-size="9.5" fill="#79563C">Batch: [BATCH_NO]  |  Origin: [ORIGIN_PLACEHOLDER]</text>
+  <text x="36" y="452" font-family="Inter, sans-serif" font-size="9" fill="#79563C">Manufacturer: [MANUFACTURER_INFO_PLACEHOLDER]</text>
+  <!-- Barcode & QR Placeholders -->
+  <rect x="36" y="472" width="150" height="54" rx="4" fill="#FFFFFF" stroke="#183B2B" stroke-dasharray="3 2"/>
+  <text x="111" y="503" text-anchor="middle" font-family="monospace" font-size="10" fill="#183B2B">[BARCODE EAN-13]</text>
+  <rect x="314" y="468" width="60" height="60" rx="4" fill="#FFFFFF" stroke="#183B2B" stroke-dasharray="3 2"/>
+  <text x="344" y="502" text-anchor="middle" font-family="monospace" font-size="9" fill="#183B2B">[QR]</text>
+</svg>

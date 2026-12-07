@@ -1,0 +1,3 @@
+@echo off
+echo Starting SPICORA Full-Stack Platform (API on :5000 + Web on :5173)...
+npm run dev

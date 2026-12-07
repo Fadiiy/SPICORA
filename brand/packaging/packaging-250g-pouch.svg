@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 620" fill="none">
+  <!-- 250g Family Pouch Concept (Dried Herbs / Whole Spices) -->
+  <rect width="460" height="620" rx="22" fill="#79563C"/>
+  <rect x="18" y="18" width="424" height="584" rx="16" fill="#F8F5EE"/>
+  <rect x="18" y="18" width="424" height="110" rx="16" fill="#183B2B"/>
+  <text x="230" y="64" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="28" font-weight="700" letter-spacing="6" fill="#F8F5EE">SPICORA</text>
+  <text x="230" y="88" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" letter-spacing="2.6" fill="#E9DDC8">THE ART OF PURE FLAVORS</text>
+  <rect x="140" y="146" width="180" height="26" rx="13" fill="#183B2B"/>
+  <text x="230" y="163" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#C99A36">DRIED HERBS</text>
+  <text x="230" y="210" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="28" font-weight="700" fill="#10291F">[PRODUCT_NAME_EN]</text>
+  <text x="230" y="242" text-anchor="middle" font-family="Cairo, Arial, sans-serif" font-size="22" font-weight="600" fill="#79563C">[اسم_المنتج_بالعربية]</text>
+  <rect x="175" y="270" width="110" height="44" rx="22" fill="#C99A36"/>
+  <text x="230" y="298" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" font-weight="700" fill="#10291F">250g</text>
+  <rect x="40" y="338" width="380" height="130" rx="10" fill="#E9DDC8" fill-opacity="0.5"/>
+  <text x="56" y="364" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#183B2B">INGREDIENTS: <tspan font-weight="400">[INGREDIENTS_PLACEHOLDER]</tspan></text>
+  <text x="56" y="388" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#183B2B">STORAGE: <tspan font-weight="400">Store in an airtight container, cool &amp; dry.</tspan></text>
+  <text x="56" y="414" font-family="Inter, sans-serif" font-size="10" fill="#79563C">MFD: [MFD_PLACEHOLDER]  •  EXP: [EXP_PLACEHOLDER]</text>
+  <text x="56" y="436" font-family="Inter, sans-serif" font-size="10" fill="#79563C">Batch: [BATCH_PLACEHOLDER]  •  Manufacturer: [MANUFACTURER_INFO]</text>
+  <rect x="40" y="492" width="170" height="72" rx="6" fill="#FFFFFF" stroke="#183B2B" stroke-dasharray="4 2"/>
+  <text x="125" y="532" text-anchor="middle" font-family="monospace" font-size="11" fill="#183B2B">[BARCODE EAN-13]</text>
+  <rect x="348" y="492" width="72" height="72" rx="6" fill="#FFFFFF" stroke="#183B2B" stroke-dasharray="4 2"/>
+  <text x="384" y="532" text-anchor="middle" font-family="monospace" font-size="10" fill="#183B2B">[QR CODE]</text>
+</svg>
