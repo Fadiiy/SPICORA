@@ -95,29 +95,25 @@ export const ProductCard: React.FC<{ product: ProductDTO }> = ({ product }) => {
             )}
           </div>
 
-          <div className="absolute end-3 top-3 flex flex-col gap-1.5 transition-all duration-300 opacity-95 group-hover:opacity-100">
+          <div className="absolute end-3 top-3 flex flex-col gap-1.5">
             <button
               onClick={() => toggleWishlist(product.id)}
               aria-label="Toggle wishlist"
-              className={`rounded-full p-2 shadow-md border transition-all duration-200 hover:scale-110 cursor-pointer ${
-                isWishlisted
-                  ? 'border-[#C99A36] bg-[#C99A36] text-[#10291F]'
-                  : 'border-[#E9DDC8] bg-white/95 text-[#183B2B] hover:bg-[#C99A36] hover:text-[#10291F]'
-              }`}
+              className={`product-action-btn rounded-full p-2 shadow-md cursor-pointer ${isWishlisted ? 'is-active' : ''}`}
             >
               <Heart className={`h-4 w-4 ${isWishlisted ? 'fill-current' : ''}`} />
             </button>
             <button
               onClick={() => setQuickViewOpen(true)}
               aria-label={t.product.quickView}
-              className="rounded-full border border-[#E9DDC8] bg-white/95 p-2 text-[#183B2B] shadow-md transition-all duration-200 hover:scale-110 hover:bg-[#C99A36] hover:text-[#10291F] cursor-pointer"
+              className="product-action-btn rounded-full p-2 shadow-md cursor-pointer"
             >
               <Eye className="h-4 w-4" />
             </button>
             <button
               onClick={() => setQrOpen(true)}
               aria-label="QR Code"
-              className="rounded-full border border-[#E9DDC8] bg-white/95 p-2 text-[#183B2B] shadow-md transition-all duration-200 hover:scale-110 hover:bg-[#C99A36] hover:text-[#10291F] cursor-pointer"
+              className="product-action-btn rounded-full p-2 shadow-md cursor-pointer"
             >
               <QrCode className="h-4 w-4" />
             </button>

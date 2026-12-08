@@ -231,3 +231,32 @@ html.dark .hover\:bg-\[\#E9DDC8\]\/60:hover {
   background-color: #1A3C2D !important;
 }
 
+/* Product Card Floating Action Buttons (Wishlist, Quick View, QR) */
+.product-action-btn {
+  background-color: rgba(255, 255, 255, 0.95);
+  color: #183B2B;
+  border: 1px solid #E9DDC8;
+  transition: all 0.2s ease;
+}
+
+html.dark .product-action-btn {
+  background-color: #10291F !important;
+  color: #E5BE67 !important;
+  border: 1px solid rgba(201, 154, 54, 0.65) !important;
+}
+
+.product-action-btn.is-active,
+html.dark .product-action-btn.is-active {
+  background-color: #C99A36 !important;
+  color: #10291F !important;
+  border-color: #C99A36 !important;
+}
+
+.product-action-btn:hover,
+html.dark .product-action-btn:hover {
+  background-color: #C99A36 !important;
+  color: #10291F !important;
+  border-color: #C99A36 !important;
+  transform: scale(1.1);
+}
+
