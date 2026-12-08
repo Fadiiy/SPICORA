@@ -186,7 +186,25 @@ export const AdminLayout: React.FC = () => {
             <span className="text-xs text-[#79563C] hidden sm:inline">{user.email}</span>
           </div>
         </header>
-        <main className="flex-1 p-6 overflow-x-auto">
+        {/* Mobile & Tablet Admin Navigation Bar */}
+        <div className="flex gap-1.5 overflow-x-auto border-b border-[#E9DDC8] bg-[#10291F] px-3 py-2 text-xs text-[#E9DDC8] lg:hidden">
+          {nav.map((item) => {
+            const active = location.pathname === item.to;
+            return (
+              <Link
+                key={item.to}
+                to={item.to}
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 font-medium ${
+                  active ? 'bg-[#C99A36] text-[#10291F] font-semibold' : 'bg-[#183B2B]/60'
+                }`}
+              >
+                <item.icon className="h-3.5 w-3.5" />
+                <span>{item.label}</span>
+              </Link>
+            );
+          })}
+        </div>
+        <main className="flex-1 p-4 sm:p-6 overflow-x-auto">
           <Outlet />
         </main>
         <footer className="border-t border-[#E9DDC8] bg-white px-6 py-3 text-center text-xs text-[#79563C]">

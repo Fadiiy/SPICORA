@@ -67,19 +67,19 @@ export const ShopPage: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="relative">
+        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
+          <div className="relative w-full sm:w-64">
             <Search className="absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#79563C]" />
             <input
               type="text"
               value={search}
               onChange={(e) => updateParam('q', e.target.value)}
               placeholder={t.nav.searchPlaceholder}
-              className="rounded-lg border border-[#E9DDC8] bg-white py-2 ps-9 pe-3 text-sm focus:border-[#183B2B] focus:outline-none"
+              className="w-full rounded-lg border border-[#E9DDC8] bg-white py-2 ps-9 pe-3 text-sm focus:border-[#183B2B] focus:outline-none"
             />
           </div>
 
-          <Select value={sort} onChange={(e) => updateParam('sort', e.target.value)} className="w-48">
+          <Select value={sort} onChange={(e) => updateParam('sort', e.target.value)} className="w-full sm:w-48">
             <option value="newest">{t.shop.sortNewest}</option>
             <option value="price_asc">{t.shop.sortPriceAsc}</option>
             <option value="price_desc">{t.shop.sortPriceDesc}</option>

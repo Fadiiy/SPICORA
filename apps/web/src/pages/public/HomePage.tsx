@@ -44,19 +44,19 @@ export const HomePage: React.FC = () => {
       <section className="relative overflow-hidden bg-gradient-to-br from-[#0D231A] via-[#10291F] to-[#183B2B] text-[#F8F5EE]">
         <div className="pointer-events-none absolute -top-24 -end-24 h-96 w-96 rounded-full bg-[#C99A36]/15 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 -start-24 h-80 w-80 rounded-full bg-[#C99A36]/10 blur-3xl" />
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-10 sm:gap-10 sm:px-6 sm:py-16 lg:grid-cols-2 lg:px-8 lg:py-24">
           <div className="relative z-10">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#C99A36]/45 bg-[#183B2B]/80 px-4 py-1.5 text-xs font-semibold text-[#E5BE67] backdrop-blur-xs">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#C99A36]/45 bg-[#183B2B]/80 px-3.5 py-1.5 text-xs font-semibold text-[#E5BE67] backdrop-blur-xs">
               <Leaf className="h-3.5 w-3.5 text-[#C99A36]" />
               {t.hero.badge}
             </span>
-            <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.18] tracking-tight text-[#F8F5EE] sm:text-5xl lg:text-6xl">
+            <h1 className="mt-5 font-display text-3xl font-extrabold leading-[1.2] tracking-tight text-[#F8F5EE] sm:text-5xl lg:text-6xl">
               {t.hero.headline}
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#E9DDC8]/90 sm:text-lg">
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#E9DDC8]/90 sm:mt-5 sm:text-base lg:text-lg">
               {t.hero.description}
             </p>
-            <div className="mt-8 flex flex-wrap gap-3.5">
+            <div className="mt-6 flex flex-wrap gap-3 sm:mt-8">
               <Link to="/shop">
                 <Button variant="gold" size="lg" className="group">
                   <span>{t.hero.shopNow}</span>
@@ -88,11 +88,11 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* D. Shop By Category */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-4">
+      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
+        <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 className="font-display text-3xl font-bold text-[#183B2B]">{t.home.shopByCategory}</h2>
-            <p className="mt-2 text-sm text-[#79563C]">{t.home.shopByCategorySub}</p>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#183B2B]">{t.home.shopByCategory}</h2>
+            <p className="mt-1.5 text-xs sm:text-sm text-[#79563C]">{t.home.shopByCategorySub}</p>
           </div>
           <Link to="/categories" className="inline-flex items-center gap-1 text-sm font-semibold text-[#183B2B] hover:text-[#C99A36]">
             <span>{t.nav.categories}</span>
@@ -100,7 +100,7 @@ export const HomePage: React.FC = () => {
           </Link>
         </div>
 
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 sm:mt-8 grid gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {catLoading
             ? Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} className="h-48" />)
             : (categories ?? []).map((cat) => (
@@ -134,18 +134,18 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* E. Best Sellers */}
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-4">
+      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+        <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 className="font-display text-3xl font-bold text-[#183B2B]">{t.home.bestSellers}</h2>
-            <p className="mt-2 text-sm text-[#79563C]">{t.home.bestSellersSub}</p>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#183B2B]">{t.home.bestSellers}</h2>
+            <p className="mt-1.5 text-xs sm:text-sm text-[#79563C]">{t.home.bestSellersSub}</p>
           </div>
           <Link to="/shop?sort=best_sellers" className="text-sm font-semibold text-[#183B2B] hover:text-[#C99A36]">
             {t.hero.shopNow}
           </Link>
         </div>
 
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 sm:mt-8 grid gap-4 sm:gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
           {bestLoading
             ? Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-80" />)
             : (bestSellers ?? []).map((p) => <ProductCard key={p.id} product={p} />)}
@@ -210,18 +210,18 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* I. Featured Products */}
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-4">
+      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+        <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 className="font-display text-3xl font-bold text-[#183B2B]">{t.home.featured}</h2>
-            <p className="mt-2 text-sm text-[#79563C]">{t.home.featuredSub}</p>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#183B2B]">{t.home.featured}</h2>
+            <p className="mt-1.5 text-xs sm:text-sm text-[#79563C]">{t.home.featuredSub}</p>
           </div>
           <Link to="/shop?featured=true" className="text-sm font-semibold text-[#183B2B] hover:text-[#C99A36]">
             {t.hero.shopNow}
           </Link>
         </div>
 
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 sm:mt-8 grid gap-4 sm:gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
           {featLoading
             ? Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-80" />)
             : (featured ?? []).map((p) => <ProductCard key={p.id} product={p} />)}

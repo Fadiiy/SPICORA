@@ -65,11 +65,11 @@ export const Logo: React.FC<LogoProps> = ({
   }
 
   return (
-    <div className={`inline-flex items-center gap-3 ${className}`}>
+    <div className={`inline-flex items-center gap-2 sm:gap-3 ${className}`}>
       {emblem}
       <div className="leading-none">
-        <div className={`font-display text-xl font-bold tracking-[0.18em] ${textColor}`}>{brandName}</div>
-        <div className={`mt-1 text-[9px] font-medium uppercase tracking-[0.18em] ${subColor}`}>
+        <div className={`font-display text-lg sm:text-xl font-bold tracking-[0.16em] sm:tracking-[0.18em] ${textColor}`}>{brandName}</div>
+        <div className={`mt-1 hidden sm:block text-[9px] font-medium uppercase tracking-[0.18em] ${subColor}`}>
           {BRAND_CONFIG.taglineEn}
         </div>
       </div>

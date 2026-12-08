@@ -97,7 +97,7 @@ export const StoreLayout: React.FC<{ children: React.ReactNode }> = ({ children 
   ];
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F8F5EE] text-[#10291F]">
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-[#F8F5EE] text-[#10291F]">
       {/* Announcement Bar */}
       <div className="bg-[#10291F] px-4 py-2 text-center text-xs font-medium text-[#E9DDC8]">
         <Link to={announcement?.ctaUrl || '/shop'} className="hover:text-[#C99A36] transition-colors">
@@ -113,11 +113,11 @@ export const StoreLayout: React.FC<{ children: React.ReactNode }> = ({ children 
 
       {/* Main Navigation */}
       <header className="sticky top-0 z-40 border-b border-[#E9DDC8] bg-[#F8F5EE]/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-6 sm:py-3.5 lg:px-8">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <button
               onClick={() => setMobileOpen(true)}
-              className="rounded-lg p-2 text-[#183B2B] hover:bg-[#E9DDC8]/50 lg:hidden"
+              className="rounded-lg p-1.5 sm:p-2 text-[#183B2B] hover:bg-[#E9DDC8]/50 lg:hidden"
               aria-label="Open menu"
             >
               <Menu className="h-5 w-5" />
@@ -284,8 +284,8 @@ export const StoreLayout: React.FC<{ children: React.ReactNode }> = ({ children 
       <main className="flex-1">{children}</main>
 
       {/* Footer */}
-      <footer className="mt-16 border-t border-[#183B2B]/15 bg-[#10291F] text-[#E9DDC8]">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
+      <footer className="mt-12 sm:mt-16 border-t border-[#183B2B]/15 bg-[#10291F] text-[#E9DDC8]">
+        <div className="mx-auto grid max-w-7xl gap-8 sm:gap-10 px-4 py-10 sm:px-6 sm:py-14 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
           <div>
             <Logo tone="light" brandName={brandName} />
             <p className="mt-4 text-sm leading-relaxed text-[#E9DDC8]/80">

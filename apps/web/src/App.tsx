@@ -1,5 +1,5 @@
-import React, { Suspense } from 'react';
-import { BrowserRouter, HashRouter, Route, Routes } from 'react-router-dom';
+import React, { Suspense, useEffect } from 'react';
+import { BrowserRouter, HashRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AuthProvider, CartProvider, LanguageProvider, ThemeProvider, ToastProvider } from './contexts/AppContexts';
 import { StoreLayout } from './components/layout/StoreLayout';
@@ -54,6 +54,14 @@ const queryClient = new QueryClient({
   },
 });
 
+function ScrollToTop() {
+  const { pathname, search } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+  }, [pathname, search]);
+  return null;
+}
+
 export function App() {
   const RouterComp = import.meta.env.VITE_STATIC_DEMO === 'true' ? HashRouter : BrowserRouter;
   return (
@@ -64,6 +72,7 @@ export function App() {
             <AuthProvider>
               <CartProvider>
                 <RouterComp>
+                  <ScrollToTop />
                 <Suspense fallback={<div className="p-12 text-center">Loading...</div>}>
                   <Routes>
                     {/* Admin Routes (Separate UI) */}
