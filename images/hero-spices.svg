@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" fill="none">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#24533E"/>
+      <stop offset="65%" stop-color="#183B2B"/>
+      <stop offset="100%" stop-color="#10291F"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E5BE67"/>
+      <stop offset="100%" stop-color="#C99A36"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="680" fill="url(#glow)"/>
+  <!-- Botanical Rings -->
+  <circle cx="880" cy="340" r="240" stroke="#C99A36" stroke-opacity="0.22" stroke-width="1.5"/>
+  <circle cx="880" cy="340" r="185" stroke="#E9DDC8" stroke-opacity="0.16" stroke-width="1"/>
+  <circle cx="880" cy="340" r="130" stroke="#C99A36" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <!-- Stylized Spice Bowls & Botanical Elements -->
+  <!-- Saffron & Turmeric Bowl -->
+  <circle cx="880" cy="340" r="92" fill="#10291F" stroke="url(#gold)" stroke-width="2.5"/>
+  <circle cx="880" cy="340" r="72" fill="#C99A36" fill-opacity="0.88"/>
+  <circle cx="865" cy="328" r="12" fill="#79563C" fill-opacity="0.4"/>
+  <!-- Star Anise -->
+  <g transform="translate(715, 200)" stroke="#E9DDC8" stroke-width="2">
+    <circle cx="0" cy="0" r="28" fill="#183B2B" stroke="#C99A36"/>
+    <path d="M0 -22 L5 -6 L22 -6 L8 4 L14 20 L0 10 L-14 20 L-8 4 L-22 -6 L-5 -6 Z" fill="#C99A36" fill-opacity="0.8"/>
+  </g>
+  <!-- Cinnamon Quills -->
+  <g transform="translate(1010, 210) rotate(25)">
+    <rect x="-12" y="-42" width="24" height="84" rx="10" fill="#79563C" stroke="#E9DDC8" stroke-width="1.5"/>
+    <rect x="-4" y="-36" width="8" height="72" rx="4" fill="#5a3f2b"/>
+  </g>
+  <!-- Cardamom Pods & Peppercorns -->
+  <ellipse cx="755" cy="485" rx="22" ry="11" transform="rotate(-30 755 485)" fill="#2e6b4e" stroke="#E9DDC8" stroke-width="1.5"/>
+  <ellipse cx="790" cy="505" rx="19" ry="10" transform="rotate(15 790 505)" fill="#2e6b4e" stroke="#E9DDC8" stroke-width="1.5"/>
+  <circle cx="1015" cy="455" r="8" fill="#10291F" stroke="#C99A36" stroke-width="1.5"/>
+  <circle cx="1038" cy="472" r="7" fill="#10291F" stroke="#C99A36" stroke-width="1.5"/>
+  <circle cx="998" cy="482" r="6" fill="#10291F" stroke="#C99A36" stroke-width="1.5"/>
+  <!-- Leaf Accents -->
+  <path d="M650 340 C690 300 730 300 760 340 C730 380 690 380 650 340 Z" fill="#214E3A" stroke="#C99A36" stroke-opacity="0.6"/>
+  <path d="M1000 340 C1040 300 1080 300 1110 340 C1080 380 1040 380 1000 340 Z" fill="#214E3A" stroke="#C99A36" stroke-opacity="0.6"/>
+</svg>
