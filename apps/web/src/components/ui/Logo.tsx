@@ -21,7 +21,7 @@ export const Logo: React.FC<LogoProps> = ({
   const subColor = isMono ? 'text-neutral-700' : isLight ? 'text-[#E9DDC8]' : 'text-[#79563C]';
 
   const emblem = (
-    <svg viewBox="0 0 64 64" fill="none" className="h-9 w-9 shrink-0" aria-hidden="true">
+    <svg viewBox="0 0 64 64" fill="none" className="h-8 w-8 sm:h-9 sm:w-9 shrink-0" aria-hidden="true">
       <rect
         width="64"
         height="64"
@@ -68,7 +68,7 @@ export const Logo: React.FC<LogoProps> = ({
     <div className={`inline-flex items-center gap-2 sm:gap-3 ${className}`}>
       {emblem}
       <div className="leading-none">
-        <div className={`font-display text-lg sm:text-xl font-bold tracking-[0.16em] sm:tracking-[0.18em] ${textColor}`}>{brandName}</div>
+        <div className={`font-display text-base sm:text-xl font-bold tracking-[0.12em] sm:tracking-[0.18em] ${textColor}`}>{brandName}</div>
         <div className={`mt-1 hidden sm:block text-[9px] font-medium uppercase tracking-[0.18em] ${subColor}`}>
           {BRAND_CONFIG.taglineEn}
         </div>

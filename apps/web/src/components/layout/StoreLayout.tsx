@@ -139,10 +139,10 @@ export const StoreLayout: React.FC<{ children: React.ReactNode }> = ({ children 
             ))}
           </nav>
 
-          <div className="flex items-center gap-1.5 sm:gap-2.5">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <button
               onClick={() => setSearchOpen((v) => !v)}
-              className="rounded-lg p-2 text-[#183B2B] hover:bg-[#E9DDC8]/60 cursor-pointer"
+              className="rounded-lg p-1.5 sm:p-2 text-[#183B2B] hover:bg-[#E9DDC8]/60 cursor-pointer"
               aria-label="Search"
             >
               <Search className="h-5 w-5" />
@@ -150,7 +150,7 @@ export const StoreLayout: React.FC<{ children: React.ReactNode }> = ({ children 
 
             <button
               onClick={toggleTheme}
-              className="rounded-lg border border-[#E9DDC8] bg-white p-2 text-[#183B2B] hover:border-[#C99A36] cursor-pointer"
+              className="rounded-lg border border-[#E9DDC8] bg-white p-1.5 sm:p-2 text-[#183B2B] hover:border-[#C99A36] cursor-pointer"
               aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
               title={theme === 'dark' ? (locale === 'ar' ? 'الوضع النهاري' : 'Light Mode') : (locale === 'ar' ? 'الوضع الليلي' : 'Dark Mode')}
             >
@@ -159,7 +159,7 @@ export const StoreLayout: React.FC<{ children: React.ReactNode }> = ({ children 
 
             <button
               onClick={toggleLocale}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E9DDC8] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#183B2B] hover:border-[#C99A36] cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-[#E9DDC8] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#183B2B] hover:border-[#C99A36] cursor-pointer"
               title="Switch Language"
             >
               <Globe className="h-3.5 w-3.5 text-[#C99A36]" />
@@ -168,7 +168,7 @@ export const StoreLayout: React.FC<{ children: React.ReactNode }> = ({ children 
 
             <Link
               to="/wishlist"
-              className="relative rounded-lg p-2 text-[#183B2B] hover:bg-[#E9DDC8]/60"
+              className="relative hidden sm:inline-flex rounded-lg p-2 text-[#183B2B] hover:bg-[#E9DDC8]/60"
               aria-label={t.nav.wishlist}
             >
               <Heart className="h-5 w-5" />
@@ -181,7 +181,7 @@ export const StoreLayout: React.FC<{ children: React.ReactNode }> = ({ children 
 
             <Link
               to={user ? '/account' : '/account/login'}
-              className="rounded-lg p-2 text-[#183B2B] hover:bg-[#E9DDC8]/60"
+              className="hidden sm:inline-flex rounded-lg p-2 text-[#183B2B] hover:bg-[#E9DDC8]/60"
               aria-label={t.nav.account}
             >
               <User className="h-5 w-5" />
@@ -189,10 +189,10 @@ export const StoreLayout: React.FC<{ children: React.ReactNode }> = ({ children 
 
             <Link
               to="/cart"
-              className="relative inline-flex items-center gap-1.5 rounded-lg bg-[#183B2B] px-3 py-2 text-xs font-semibold text-[#F8F5EE] hover:bg-[#10291F]"
+              className="relative inline-flex items-center gap-1.5 rounded-lg bg-[#183B2B] px-2.5 py-1.5 sm:px-3 sm:py-2 text-xs font-semibold text-[#F8F5EE] hover:bg-[#10291F]"
             >
               <ShoppingBag className="h-4 w-4 text-[#C99A36]" />
-              <span className="hidden sm:inline">{t.nav.cart}</span>
+              <span className="hidden md:inline">{t.nav.cart}</span>
               <span className="rounded-full bg-[#C99A36] px-1.5 py-0.5 text-[10px] font-bold text-[#10291F] tabular-nums">
                 {cartCount}
               </span>
@@ -254,7 +254,31 @@ export const StoreLayout: React.FC<{ children: React.ReactNode }> = ({ children 
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <div className="flex flex-col gap-3">
+            <div className="mb-4 flex items-center gap-2 border-b border-[#E9DDC8] pb-4">
+              <button
+                onClick={toggleLocale}
+                className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-[#E9DDC8] bg-white px-3 py-2 text-xs font-semibold text-[#183B2B] cursor-pointer"
+              >
+                <Globe className="h-3.5 w-3.5 text-[#C99A36]" />
+                <span>{locale === 'en' ? 'العربية' : 'English'}</span>
+              </button>
+              <Link
+                to="/wishlist"
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center justify-center gap-1 rounded-lg border border-[#E9DDC8] bg-white px-3 py-2 text-xs font-semibold text-[#183B2B]"
+              >
+                <Heart className="h-3.5 w-3.5 text-[#C99A36]" />
+                <span>{wishlistIds.length}</span>
+              </Link>
+              <Link
+                to={user ? '/account' : '/account/login'}
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center justify-center rounded-lg border border-[#E9DDC8] bg-white px-3 py-2 text-xs font-semibold text-[#183B2B]"
+              >
+                <User className="h-3.5 w-3.5 text-[#C99A36]" />
+              </Link>
+            </div>
+            <div className="flex flex-col gap-2 overflow-y-auto">
               {navLinks.map((l) => (
                 <Link
                   key={l.to}
