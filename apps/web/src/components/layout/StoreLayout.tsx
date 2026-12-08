@@ -159,11 +159,11 @@ export const StoreLayout: React.FC<{ children: React.ReactNode }> = ({ children 
 
             <button
               onClick={toggleLocale}
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-[#E9DDC8] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#183B2B] hover:border-[#C99A36] cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-lg border border-[#E9DDC8] bg-white px-2 py-1.5 sm:px-2.5 text-xs font-semibold text-[#183B2B] hover:border-[#C99A36] cursor-pointer"
               title="Switch Language"
             >
               <Globe className="h-3.5 w-3.5 text-[#C99A36]" />
-              <span>{locale === 'en' ? 'العربية' : 'EN'}</span>
+              <span>{locale === 'en' ? 'ع' : 'EN'}</span>
             </button>
 
             <Link
