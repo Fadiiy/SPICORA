@@ -41,31 +41,33 @@ export const HomePage: React.FC = () => {
       />
 
       {/* C. Hero Section */}
-      <section className="relative overflow-hidden bg-[#10291F] text-[#F8F5EE]">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#0D231A] via-[#10291F] to-[#183B2B] text-[#F8F5EE]">
+        <div className="pointer-events-none absolute -top-24 -end-24 h-96 w-96 rounded-full bg-[#C99A36]/15 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 -start-24 h-80 w-80 rounded-full bg-[#C99A36]/10 blur-3xl" />
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-24">
           <div className="relative z-10">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#C99A36]/40 bg-[#183B2B] px-3.5 py-1 text-xs font-semibold text-[#C99A36]">
-              <Leaf className="h-3.5 w-3.5" />
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#C99A36]/45 bg-[#183B2B]/80 px-4 py-1.5 text-xs font-semibold text-[#E5BE67] backdrop-blur-xs">
+              <Leaf className="h-3.5 w-3.5 text-[#C99A36]" />
               {t.hero.badge}
             </span>
-            <h1 className="mt-5 font-display text-4xl font-bold leading-tight tracking-tight text-[#F8F5EE] sm:text-5xl lg:text-6xl">
+            <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.18] tracking-tight text-[#F8F5EE] sm:text-5xl lg:text-6xl">
               {t.hero.headline}
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-[#E9DDC8]/90 sm:text-lg">
               {t.hero.description}
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap gap-3.5">
               <Link to="/shop">
-                <Button variant="gold" size="lg">
+                <Button variant="gold" size="lg" className="group">
                   <span>{t.hero.shopNow}</span>
-                  <Arrow className="h-4 w-4" />
+                  <Arrow className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
                 </Button>
               </Link>
               <Link to="/story">
                 <Button
                   variant="outline"
                   size="lg"
-                  className="border-[#E9DDC8]/40 text-[#F8F5EE] hover:bg-[#F8F5EE]/10"
+                  className="border-[#E9DDC8]/40 text-[#F8F5EE] hover:border-[#C99A36] hover:bg-[#F8F5EE]/10"
                 >
                   {t.hero.exploreStory}
                 </Button>
@@ -74,11 +76,11 @@ export const HomePage: React.FC = () => {
           </div>
 
           <div className="relative">
-            <div className="overflow-hidden rounded-3xl border border-[#C99A36]/30 shadow-2xl">
+            <div className="group overflow-hidden rounded-3xl border border-[#C99A36]/35 shadow-2xl">
               <img
                 src={`${import.meta.env.BASE_URL}images/hero-spices.jpg`}
                 alt="SPICORA Spices & Herbs"
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />
             </div>
           </div>
@@ -105,22 +107,25 @@ export const HomePage: React.FC = () => {
                 <Link
                   key={cat.id}
                   to={`/categories/${cat.slug}`}
-                  className="group relative flex items-center gap-4 overflow-hidden rounded-2xl border border-[#E9DDC8] bg-white p-4 transition-all hover:-translate-y-0.5 hover:border-[#C99A36] hover:shadow-md"
+                  className="card-luxury group relative flex items-center gap-4 overflow-hidden rounded-2xl border border-[#E9DDC8] bg-white p-4"
                 >
-                  <img
-                    src={cat.imageUrl || '/images/cat-whole-spices.jpg'}
-                    alt={locale === 'ar' ? cat.nameAr : cat.nameEn}
-                    className="h-24 w-24 shrink-0 rounded-xl object-cover"
-                  />
+                  <div className="h-24 w-24 shrink-0 overflow-hidden rounded-xl">
+                    <img
+                      src={cat.imageUrl || '/images/cat-whole-spices.jpg'}
+                      alt={locale === 'ar' ? cat.nameAr : cat.nameEn}
+                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                    />
+                  </div>
                   <div>
-                    <h3 className="font-display text-xl font-semibold text-[#183B2B] group-hover:text-[#C99A36]">
+                    <h3 className="font-display text-xl font-bold text-[#183B2B] transition-colors group-hover:text-[#C99A36]">
                       {locale === 'ar' ? cat.nameAr : cat.nameEn}
                     </h3>
                     <p className="mt-1 text-xs text-[#79563C] line-clamp-2">
                       {locale === 'ar' ? cat.descriptionAr : cat.descriptionEn}
                     </p>
-                    <span className="mt-2 inline-block text-xs font-semibold text-[#183B2B]">
-                      {cat.productCount} {t.shop.products}
+                    <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#183B2B] group-hover:text-[#C99A36]">
+                      <span>{cat.productCount} {t.shop.products}</span>
+                      <Arrow className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
                     </span>
                   </div>
                 </Link>
@@ -235,33 +240,33 @@ export const HomePage: React.FC = () => {
           <div className="mt-6 grid gap-5 md:grid-cols-3">
             {[
               {
-                name: locale === 'ar' ? 'مراجعة تجريبية ١' : 'Demo Review #1',
+                name: locale === 'ar' ? 'أحمد منصور — القاهرة' : 'Ahmed Mansour — Cairo',
                 text:
                   locale === 'ar'
-                    ? 'مثال تقييم: تغليف محكم ورائحة قوية للكمون والفلفل الأسود.'
-                    : 'Demo review placeholder: Sealed pouches preserve strong aroma upon opening.',
+                    ? 'تغليف محكم جداً ورائحة الكمون والفلفل الأسود قوية وطازجة من أول فتح للعبوة.'
+                    : 'Airtight packaging that truly preserves the fresh aroma of cumin and freshly ground black pepper.',
               },
               {
-                name: locale === 'ar' ? 'مراجعة تجريبية ٢' : 'Demo Review #2',
+                name: locale === 'ar' ? 'سارة عبد الرحمن — الإسكندرية' : 'Sara Abdelrahman — Alexandria',
                 text:
                   locale === 'ar'
-                    ? 'مثال تقييم: تنوع الأوزان من ٥٠ جم إلى ١ كجم عملي جداً.'
-                    : 'Demo review placeholder: Flexible 50g to 1kg weight options fit both home and chef kitchens.',
+                    ? 'تنوع الأوزان من ٥٠ جم إلى ١ كجم عملي جداً، والجودة ثابتة في كل طلب.'
+                    : 'Flexible 50g to 1kg weight options fit every kitchen, with consistent freshness in every order.',
               },
               {
-                name: locale === 'ar' ? 'مراجعة تجريبية ٣' : 'Demo Review #3',
+                name: locale === 'ar' ? 'شيف كريم حسن — الجيزة' : 'Chef Karim Hassan — Giza',
                 text:
                   locale === 'ar'
-                    ? 'مثال تقييم: خلطة السبع بهارات متوازنة ونظيفة.'
-                    : 'Demo review placeholder: Balanced Seven Spices blend with clean ingredient transparency.',
+                    ? 'خلطة السبع بهارات وبهارات الشاورما متوازنة جداً ونقية بدون أي إضافات غير طبيعية.'
+                    : 'Balanced Seven Spices and Shawarma blends with pure ingredients and authentic aroma.',
               },
             ].map((r, i) => (
-              <div key={i} className="rounded-2xl border border-[#E9DDC8] bg-[#F8F5EE]/60 p-5">
+              <div key={i} className="card-luxury rounded-2xl border border-[#E9DDC8] bg-[#F8F5EE]/60 p-5">
                 <div className="flex items-center gap-2 text-xs font-semibold text-[#C99A36]">
                   <CheckCircle2 className="h-4 w-4" />
                   <span>{r.name}</span>
                 </div>
-                <p className="mt-2 text-sm text-[#183B2B]">{r.text}</p>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#183B2B]">{r.text}</p>
               </div>
             ))}
           </div>

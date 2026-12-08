@@ -18,7 +18,7 @@ export const Button: React.FC<ButtonProps> = ({
   ...props
 }) => {
   const base =
-    'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#C99A36]/60 disabled:opacity-55 disabled:cursor-not-allowed cursor-pointer';
+    'btn-sheen inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#C99A36]/60 disabled:opacity-55 disabled:cursor-not-allowed cursor-pointer';
   const variants = {
     primary: 'bg-[#183B2B] text-[#F8F5EE] hover:bg-[#10291F] shadow-sm',
     secondary: 'bg-[#E9DDC8] text-[#10291F] hover:bg-[#dfd0b5]',

@@ -72,7 +72,7 @@ export const ProductCard: React.FC<{ product: ProductDTO }> = ({ product }) => {
 
   return (
     <>
-      <div className="group flex flex-col overflow-hidden rounded-2xl border border-[#E9DDC8] bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+      <div className="card-luxury group flex flex-col overflow-hidden rounded-2xl border border-[#E9DDC8] bg-white">
         {/* Image & Badges */}
         <div className="relative aspect-[4/3] overflow-hidden bg-[#F8F5EE]">
           <Link to={`/products/${product.slug}`} className="block h-full w-full">
@@ -80,27 +80,27 @@ export const ProductCard: React.FC<{ product: ProductDTO }> = ({ product }) => {
               src={product.images[0]?.url || '/images/cat-whole-spices.jpg'}
               alt={name}
               loading="lazy"
-              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
             />
           </Link>
 
           <div className="absolute start-3 top-3 flex flex-wrap gap-1.5">
             {product.discountPercent > 0 && (
-              <Badge variant="gold">-{product.discountPercent}%</Badge>
+              <Badge variant="gold" className="shadow-sm">-{product.discountPercent}%</Badge>
             )}
-            {product.isDemo && (
-              <Badge variant="forest" className="opacity-90 text-[10px]">
-                {t.product.demoBadge}
+            {product.isBestSeller && (
+              <Badge variant="forest" className="shadow-sm text-[10px]">
+                {locale === 'ar' ? 'الأكثر مبيعاً' : 'Best Seller'}
               </Badge>
             )}
           </div>
 
-          <div className="absolute end-3 top-3 flex flex-col gap-1.5">
+          <div className="absolute end-3 top-3 flex flex-col gap-1.5 transition-all duration-300 opacity-90 group-hover:opacity-100">
             <button
               onClick={() => toggleWishlist(product.id)}
               aria-label="Toggle wishlist"
-              className={`rounded-full p-2 shadow-sm transition-colors cursor-pointer ${
-                isWishlisted ? 'bg-[#C99A36] text-[#10291F]' : 'bg-white/90 text-[#183B2B] hover:bg-white'
+              className={`rounded-full p-2 shadow-md transition-all duration-200 hover:scale-110 cursor-pointer ${
+                isWishlisted ? 'bg-[#C99A36] text-[#10291F]' : 'bg-white/95 text-[#183B2B] hover:bg-[#C99A36] hover:text-[#10291F]'
               }`}
             >
               <Heart className={`h-4 w-4 ${isWishlisted ? 'fill-current' : ''}`} />
@@ -108,14 +108,14 @@ export const ProductCard: React.FC<{ product: ProductDTO }> = ({ product }) => {
             <button
               onClick={() => setQuickViewOpen(true)}
               aria-label={t.product.quickView}
-              className="rounded-full bg-white/90 p-2 text-[#183B2B] shadow-sm hover:bg-white cursor-pointer"
+              className="rounded-full bg-white/95 p-2 text-[#183B2B] shadow-md transition-all duration-200 hover:scale-110 hover:bg-[#183B2B] hover:text-[#F8F5EE] cursor-pointer"
             >
               <Eye className="h-4 w-4" />
             </button>
             <button
               onClick={() => setQrOpen(true)}
               aria-label="QR Code"
-              className="rounded-full bg-white/90 p-2 text-[#183B2B] shadow-sm hover:bg-white cursor-pointer"
+              className="rounded-full bg-white/95 p-2 text-[#183B2B] shadow-md transition-all duration-200 hover:scale-110 hover:bg-[#183B2B] hover:text-[#F8F5EE] cursor-pointer"
             >
               <QrCode className="h-4 w-4" />
             </button>

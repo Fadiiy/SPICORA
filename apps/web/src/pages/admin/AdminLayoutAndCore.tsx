@@ -71,9 +71,6 @@ export const AdminLoginPage: React.FC = () => {
           <Input label="Password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} />
           <Button type="submit" loading={loading} className="w-full">Sign In to Admin</Button>
         </form>
-        <div className="rounded-lg bg-[#F8F5EE] p-3 text-xs text-[#79563C]">
-          Demo Super Admin: <code>admin@spicora.example</code> / <code>Admin@123456</code>
-        </div>
         <div className="border-t border-[#E9DDC8] pt-3 text-center text-[11px] text-[#79563C]">
           {locale === 'ar' ? (
             <>

@@ -54,9 +54,6 @@ export const LoginPage: React.FC = () => {
             {t.auth.register}
           </Link>
         </p>
-        <div className="rounded-lg bg-[#F8F5EE] p-3 text-[11px] text-[#79563C]">
-          Demo customer: <code>customer@spicora.example</code> / <code>Customer@123456</code>
-        </div>
       </Card>
     </div>
   );

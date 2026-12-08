@@ -127,12 +127,12 @@ export const StoreLayout: React.FC<{ children: React.ReactNode }> = ({ children 
             </Link>
           </div>
 
-          <nav className="hidden items-center gap-6 lg:flex">
+          <nav className="hidden items-center gap-7 lg:flex">
             {navLinks.map((l) => (
               <Link
                 key={l.to}
                 to={l.to}
-                className="text-sm font-medium text-[#183B2B] transition-colors hover:text-[#C99A36]"
+                className="nav-link-luxury text-sm font-semibold text-[#183B2B]"
               >
                 {l.label}
               </Link>
@@ -302,11 +302,11 @@ export const StoreLayout: React.FC<{ children: React.ReactNode }> = ({ children 
           <div>
             <h4 className="font-display text-base font-semibold text-[#F8F5EE]">{t.nav.categories}</h4>
             <ul className="mt-4 space-y-2.5 text-sm">
-              <li><Link to="/categories/whole-spices" className="hover:text-[#C99A36]">{locale === 'ar' ? 'توابل حصى' : 'Whole Spices'}</Link></li>
-              <li><Link to="/categories/ground-spices" className="hover:text-[#C99A36]">{locale === 'ar' ? 'توابل مطحونة' : 'Ground Spices'}</Link></li>
-              <li><Link to="/categories/dried-herbs" className="hover:text-[#C99A36]">{locale === 'ar' ? 'أعشاب مجففة' : 'Dried Herbs'}</Link></li>
-              <li><Link to="/categories/spice-blends" className="hover:text-[#C99A36]">{locale === 'ar' ? 'خلطات التوابل' : 'Spice Blends'}</Link></li>
-              <li><Link to="/categories/premium-collections" className="hover:text-[#C99A36]">{locale === 'ar' ? 'مجموعات مختارة' : 'Premium Collections'}</Link></li>
+              <li><Link to="/categories/whole-spices" className="footer-link-luxury">{locale === 'ar' ? 'توابل حصى' : 'Whole Spices'}</Link></li>
+              <li><Link to="/categories/ground-spices" className="footer-link-luxury">{locale === 'ar' ? 'توابل مطحونة' : 'Ground Spices'}</Link></li>
+              <li><Link to="/categories/dried-herbs" className="footer-link-luxury">{locale === 'ar' ? 'أعشاب مجففة' : 'Dried Herbs'}</Link></li>
+              <li><Link to="/categories/spice-blends" className="footer-link-luxury">{locale === 'ar' ? 'خلطات التوابل' : 'Spice Blends'}</Link></li>
+              <li><Link to="/categories/premium-collections" className="footer-link-luxury">{locale === 'ar' ? 'مجموعات مختارة' : 'Premium Collections'}</Link></li>
             </ul>
           </div>
 
@@ -315,13 +315,13 @@ export const StoreLayout: React.FC<{ children: React.ReactNode }> = ({ children 
               {locale === 'ar' ? 'خدمة العملاء' : 'Customer Service'}
             </h4>
             <ul className="mt-4 space-y-2.5 text-sm">
-              <li><Link to="/track-order" className="hover:text-[#C99A36]">{t.nav.trackOrder}</Link></li>
-              <li><Link to="/spice-finder" className="hover:text-[#C99A36]">{t.nav.spiceFinder}</Link></li>
-              <li><Link to="/faq" className="hover:text-[#C99A36]">FAQ</Link></li>
-              <li><Link to="/shipping-returns" className="hover:text-[#C99A36]">{locale === 'ar' ? 'الشحن والاسترجاع' : 'Shipping & Returns'}</Link></li>
-              <li><Link to="/privacy-policy" className="hover:text-[#C99A36]">{locale === 'ar' ? 'سياسة الخصوصية' : 'Privacy Policy'}</Link></li>
-              <li><Link to="/terms" className="hover:text-[#C99A36]">{locale === 'ar' ? 'الشروط والأحكام' : 'Terms & Conditions'}</Link></li>
-              <li><Link to="/admin/login" className="inline-flex items-center gap-1 text-[#C99A36] hover:underline"><ShieldCheck className="h-3.5 w-3.5" /> {t.nav.admin}</Link></li>
+              <li><Link to="/track-order" className="footer-link-luxury">{t.nav.trackOrder}</Link></li>
+              <li><Link to="/spice-finder" className="footer-link-luxury">{t.nav.spiceFinder}</Link></li>
+              <li><Link to="/faq" className="footer-link-luxury">FAQ</Link></li>
+              <li><Link to="/shipping-returns" className="footer-link-luxury">{locale === 'ar' ? 'الشحن والاسترجاع' : 'Shipping & Returns'}</Link></li>
+              <li><Link to="/privacy-policy" className="footer-link-luxury">{locale === 'ar' ? 'سياسة الخصوصية' : 'Privacy Policy'}</Link></li>
+              <li><Link to="/terms" className="footer-link-luxury">{locale === 'ar' ? 'الشروط والأحكام' : 'Terms & Conditions'}</Link></li>
+              <li><Link to="/admin/login" className="footer-link-luxury text-[#C99A36]"><ShieldCheck className="h-3.5 w-3.5" /> {t.nav.admin}</Link></li>
             </ul>
           </div>
 
@@ -345,7 +345,7 @@ export const StoreLayout: React.FC<{ children: React.ReactNode }> = ({ children 
               </button>
             </form>
             <div className="mt-5 space-y-1.5 text-xs text-[#E9DDC8]/80">
-              <div>{settings?.contact_email || '[contact@spicora-placeholder.example]'}</div>
+              <div>info@spicora.com</div>
               <div className="flex flex-wrap items-center gap-3">
                 <a href="tel:+201285233725" className="hover:text-[#C99A36] transition-colors">
                   <span dir="ltr" className="inline-block font-medium">01285233725</span>

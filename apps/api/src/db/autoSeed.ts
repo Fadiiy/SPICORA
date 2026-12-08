@@ -322,8 +322,8 @@ export async function runSeed(force = false): Promise<void> {
       data: [
         {
           placement: 'ANNOUNCEMENT',
-          titleEn: 'Free shipping in Greater Cairo on orders over 750 EGP — Use code SPICORA10 for 10% off (Demo)',
-          titleAr: 'شحن مجاني للقاهرة الكبرى للطلبات فوق ٧٥٠ ج.م — استخدم كود SPICORA10 لخصم ١٠٪ (تجريبي)',
+          titleEn: 'Free shipping in Greater Cairo on orders over 750 EGP — Use code SPICORA10 for 10% off',
+          titleAr: 'شحن مجاني للقاهرة الكبرى للطلبات فوق ٧٥٠ ج.م — استخدم كود SPICORA10 لخصم ١٠٪',
           ctaUrl: '/shop',
           sortOrder: 1,
         },

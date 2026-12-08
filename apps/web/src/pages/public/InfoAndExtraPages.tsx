@@ -173,26 +173,19 @@ export const ContactPage: React.FC = () => {
           <div className="flex items-start gap-3">
             <Mail className="h-5 w-5 text-[#C99A36]" />
             <div>
-              <div className="text-xs font-semibold text-[#183B2B]">Email</div>
-              <div className="text-sm text-[#79563C]">{settings?.contact_email || '[contact@spicora-placeholder.example]'}</div>
+              <div className="text-xs font-semibold text-[#183B2B]">{locale === 'ar' ? 'البريد الإلكتروني' : 'Email'}</div>
+              <div className="text-sm text-[#79563C]">info@spicora.com</div>
             </div>
           </div>
           <div className="flex items-start gap-3">
             <MapPin className="h-5 w-5 text-[#C99A36]" />
             <div>
-              <div className="text-xs font-semibold text-[#183B2B]">Address</div>
+              <div className="text-xs font-semibold text-[#183B2B]">{locale === 'ar' ? 'العنوان' : 'Address'}</div>
               <div className="text-sm text-[#79563C]">
-                {locale === 'ar'
-                  ? settings?.company_address_ar || '[القاهرة، مصر — عنوان قابل للتعديل]'
-                  : settings?.company_address_en || '[Cairo, Egypt — Address Placeholder]'}
+                {locale === 'ar' ? 'القاهرة، جمهورية مصر العربية' : 'Cairo, Egypt'}
               </div>
             </div>
           </div>
-          <Alert variant="info">
-            {locale === 'ar'
-              ? 'بيانات التواصل الحالية قابلة للتعديل من لوحة التحكم عند الإطلاق الرسمي.'
-              : 'Contact placeholders can be replaced anytime from Admin → Website Settings.'}
-          </Alert>
         </Card>
 
         <Card className="p-6 lg:col-span-2">

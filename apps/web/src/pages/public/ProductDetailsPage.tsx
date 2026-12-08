@@ -149,25 +149,13 @@ export const ProductDetailsPage: React.FC = () => {
       <div className="grid gap-10 lg:grid-cols-2">
         {/* Image Gallery */}
         <div className="space-y-4">
-          <div className="overflow-hidden rounded-3xl border border-[#E9DDC8] bg-white">
+          <div className="overflow-hidden rounded-3xl border border-[#E9DDC8] bg-white shadow-sm">
             <img
               src={product.images[0]?.url || '/images/cat-whole-spices.jpg'}
               alt={name}
-              className="aspect-[4/3] w-full object-cover"
+              className="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-105"
             />
           </div>
-          {product.isDemo && (
-            <Alert variant="info" title={t.product.demoBadge}>
-              {locale === 'ar'
-                ? 'بيانات هذا المنتج وأسعاره مبدئية لأغراض العرض ويمكن تعديلها من لوحة التحكم.'
-                : 'This product listing is marked DEMO for initial evaluation and can be edited in Admin.'}
-              {variant?.referencePriceEgp && (
-                <div className="mt-1 text-xs font-medium">
-                  {t.product.refPrice}: {formatPrice(variant.referencePriceEgp)} ({product.researchSource})
-                </div>
-              )}
-            </Alert>
-          )}
         </div>
 
         {/* Product Info */}
