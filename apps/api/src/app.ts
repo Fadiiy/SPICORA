@@ -1,4 +1,6 @@
 import express from 'express';
+import path from 'node:path';
+import fs from 'node:fs';
 import cors from 'cors';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
@@ -105,12 +107,21 @@ export function createApp() {
   app.use('/api', publicContentRoutes);
   app.use('/api/admin', adminRoutes);
 
-  app.use((_req, res) => {
+  app.use('/api', (_req, res) => {
     res.status(404).json({
       success: false,
       error: { code: 'NOT_FOUND', message: 'API route not found' },
     });
   });
+
+  // Serve built React frontend together with the Express API in single-service deployments
+  const webDistDir = path.resolve(process.cwd(), '../web/dist');
+  if (fs.existsSync(webDistDir)) {
+    app.use(express.static(webDistDir));
+    app.get(/^\/(?!api|uploads|sitemap\.xml).*/, (_req, res) => {
+      res.sendFile(path.join(webDistDir, 'index.html'));
+    });
+  }
 
   app.use(errorHandler);
   return app;

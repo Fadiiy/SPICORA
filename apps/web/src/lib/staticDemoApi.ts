@@ -90,6 +90,84 @@ const SHIPPING_ZONES = [
 const CART_KEY = 'spicora_static_cart';
 const WISHLIST_KEY = 'spicora_static_wishlist';
 const ORDERS_KEY = 'spicora_static_orders';
+const USERS_KEY = 'spicora_static_users';
+const SESSION_KEY = 'spicora_static_session';
+const ADDRESSES_KEY = 'spicora_static_addresses';
+
+interface StaticUser {
+  id: string;
+  email: string;
+  password: string;
+  fullName: string;
+  phone: string | null;
+  role: string;
+  preferredLocale: string;
+  isActive: boolean;
+  createdAt: string;
+}
+
+function getDefaultUsers(): StaticUser[] {
+  return [
+    {
+      id: 'usr-admin-1',
+      email: 'admin@spicora.example',
+      password: 'Admin@123456',
+      fullName: 'SPICORA Administrator',
+      phone: '01285233725',
+      role: 'SUPER_ADMIN',
+      preferredLocale: 'ar',
+      isActive: true,
+      createdAt: new Date().toISOString(),
+    },
+    {
+      id: 'usr-cust-1',
+      email: 'customer@spicora.example',
+      password: 'Customer@123456',
+      fullName: 'Nadia Hassan',
+      phone: '+201011111111',
+      role: 'CUSTOMER',
+      preferredLocale: 'ar',
+      isActive: true,
+      createdAt: new Date().toISOString(),
+    },
+  ];
+}
+
+function loadUsers(): StaticUser[] {
+  try {
+    const raw = localStorage.getItem(USERS_KEY);
+    if (!raw) {
+      const defaults = getDefaultUsers();
+      localStorage.setItem(USERS_KEY, JSON.stringify(defaults));
+      return defaults;
+    }
+    return JSON.parse(raw);
+  } catch {
+    return getDefaultUsers();
+  }
+}
+
+function saveUsers(users: StaticUser[]) {
+  localStorage.setItem(USERS_KEY, JSON.stringify(users));
+}
+
+function getCurrentUser(): StaticUser | null {
+  const uid = localStorage.getItem(SESSION_KEY);
+  if (!uid) return null;
+  return loadUsers().find((u) => u.id === uid) ?? null;
+}
+
+function sanitizeUser(u: StaticUser) {
+  return {
+    id: u.id,
+    email: u.email,
+    fullName: u.fullName,
+    phone: u.phone,
+    role: u.role,
+    preferredLocale: u.preferredLocale,
+    permissions: u.role === 'SUPER_ADMIN' ? ['products:write', 'orders:write', 'settings:write', 'users:manage'] : [],
+  };
+}
 
 interface StoredCart {
   items: Array<{ variantId: string; quantity: number }>;
@@ -399,5 +477,183 @@ export async function handleStaticDemoRequest<T>(path: string, options: RequestI
     return { data: { received: true, subscribed: true } as T };
   }
 
-  throw new Error('Static demo preview mode: backend API required for this action');
+  // --- Auth (Register, Login, Logout, Me, Password Reset) ---
+  if (pathname === '/auth/register' && method === 'POST') {
+    const users = loadUsers();
+    const email = String(body.email || '').trim().toLowerCase();
+    if (users.some((u) => u.email === email)) {
+      throw new Error('An account with this email already exists');
+    }
+    const newUser: StaticUser = {
+      id: `usr-${Date.now()}`,
+      email,
+      password: String(body.password || ''),
+      fullName: String(body.fullName || 'Customer').trim(),
+      phone: body.phone ? String(body.phone).trim() : null,
+      role: 'CUSTOMER',
+      preferredLocale: body.preferredLocale || 'ar',
+      isActive: true,
+      createdAt: new Date().toISOString(),
+    };
+    saveUsers([...users, newUser]);
+    localStorage.setItem(SESSION_KEY, newUser.id);
+    return { data: { user: sanitizeUser(newUser), accessToken: `static_${newUser.id}` } as T };
+  }
+
+  if (pathname === '/auth/login' && method === 'POST') {
+    const users = loadUsers();
+    const email = String(body.email || '').trim().toLowerCase();
+    const found = users.find((u) => u.email === email && u.password === String(body.password || ''));
+    if (!found) throw new Error('Invalid email or password');
+    localStorage.setItem(SESSION_KEY, found.id);
+    return { data: { user: sanitizeUser(found), accessToken: `static_${found.id}` } as T };
+  }
+
+  if (pathname === '/auth/logout' && method === 'POST') {
+    localStorage.removeItem(SESSION_KEY);
+    return { data: { loggedOut: true } as T };
+  }
+
+  if (pathname === '/auth/me') {
+    const u = getCurrentUser();
+    if (!u) throw new Error('Authentication required');
+    return { data: sanitizeUser(u) as T };
+  }
+
+  if (pathname === '/auth/forgot-password' || pathname === '/auth/reset-password') {
+    return { data: { message: 'Password reset processed successfully.' } as T };
+  }
+
+  if (pathname === '/cart/sync' && method === 'POST') {
+    return { data: buildCartResponse(loadCart()) as T };
+  }
+
+  // --- Customer Profile, Addresses & Orders ---
+  if (pathname === '/users/profile') {
+    const u = getCurrentUser();
+    if (!u) throw new Error('Authentication required');
+    if (method === 'PATCH') {
+      const users = loadUsers().map((x) =>
+        x.id === u.id
+          ? { ...x, fullName: body.fullName ?? x.fullName, phone: body.phone !== undefined ? body.phone : x.phone }
+          : x
+      );
+      saveUsers(users);
+      const updated = users.find((x) => x.id === u.id)!;
+      return { data: sanitizeUser(updated) as T };
+    }
+    return { data: sanitizeUser(u) as T };
+  }
+
+  if (pathname === '/users/addresses') {
+    const u = getCurrentUser();
+    if (!u) throw new Error('Authentication required');
+    const all: any[] = JSON.parse(localStorage.getItem(ADDRESSES_KEY) || '[]');
+    if (method === 'POST') {
+      const created = { id: `addr-${Date.now()}`, userId: u.id, ...body };
+      localStorage.setItem(ADDRESSES_KEY, JSON.stringify([created, ...all]));
+      return { data: created as T };
+    }
+    return { data: all.filter((a) => a.userId === u.id) as T };
+  }
+
+  if (pathname.startsWith('/users/addresses/') && method === 'DELETE') {
+    const id = pathname.replace('/users/addresses/', '');
+    const all: any[] = JSON.parse(localStorage.getItem(ADDRESSES_KEY) || '[]');
+    localStorage.setItem(ADDRESSES_KEY, JSON.stringify(all.filter((a) => a.id !== id)));
+    return { data: { deleted: true } as T };
+  }
+
+  if (pathname === '/orders' && method === 'GET') {
+    const orders: any[] = JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]');
+    return { data: orders as T };
+  }
+
+  if (pathname.startsWith('/orders/') && !pathname.startsWith('/orders/track/') && method === 'GET') {
+    const num = pathname.replace('/orders/', '');
+    const orders: any[] = JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]');
+    const found = orders.find((o) => o.orderNumber === num);
+    if (!found) throw new Error('Order not found');
+    return { data: found as T };
+  }
+
+  // --- Admin Dashboard (Static Preview Support) ---
+  if (pathname.startsWith('/admin/')) {
+    const orders: any[] = JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]');
+    const users = loadUsers();
+    if (pathname === '/admin/overview') {
+      const totalRevenueEgp = orders.reduce((s, o) => s + Number(o.totalEgp || 0), 0);
+      return {
+        data: {
+          totalRevenueEgp,
+          monthlyRevenueEgp: totalRevenueEgp,
+          averageOrderValueEgp: orders.length ? Math.round(totalRevenueEgp / orders.length) : 0,
+          totalOrders: orders.length,
+          totalCustomers: users.filter((u) => u.role === 'CUSTOMER').length,
+          totalProducts: PRODUCTS.length,
+          pendingOrders: orders.filter((o) => o.status === 'PENDING_CONFIRMATION').length,
+          lowStockCount: 0,
+          lowStockItems: [],
+          recentOrders: orders.slice(0, 8),
+          salesSeries: orders.length ? [{ date: new Date().toISOString().slice(0, 10), revenueEgp: totalRevenueEgp, orders: orders.length }] : [],
+          bestSellingProducts: [],
+        } as T,
+      };
+    }
+    if (pathname === '/admin/products') {
+      return {
+        data: PRODUCTS.map((p) => ({
+          ...p,
+          translations: [
+            { locale: 'en', name: p.nameEn, description: p.descriptionEn },
+            { locale: 'ar', name: p.nameAr, description: p.descriptionAr },
+          ],
+          category: { translations: [{ locale: 'en', name: p.category.nameEn }, { locale: 'ar', name: p.category.nameAr }] },
+        })) as T,
+      };
+    }
+    if (pathname === '/admin/categories') {
+      return {
+        data: CATEGORIES.map((c) => ({
+          ...c,
+          translations: [{ locale: 'en', name: c.nameEn }, { locale: 'ar', name: c.nameAr }],
+          _count: { products: c.productCount },
+        })) as T,
+      };
+    }
+    if (pathname === '/admin/orders') return { data: orders as T };
+    if (pathname.startsWith('/admin/orders/') && pathname.endsWith('/status') && method === 'PATCH') {
+      const id = pathname.replace('/admin/orders/', '').replace('/status', '');
+      const updated = orders.map((o) => (o.orderNumber === id || o.id === id ? { ...o, ...body } : o));
+      localStorage.setItem(ORDERS_KEY, JSON.stringify(updated));
+      return { data: updated.find((o) => o.orderNumber === id || o.id === id) as T };
+    }
+    if (pathname === '/admin/customers') {
+      return {
+        data: users
+          .filter((u) => u.role === 'CUSTOMER')
+          .map((u) => ({ ...sanitizeUser(u), isActive: u.isActive, _count: { orders: orders.length } })) as T,
+      };
+    }
+    if (pathname === '/admin/shipping') return { data: SHIPPING_ZONES as T };
+    if (pathname === '/admin/coupons') {
+      return {
+        data: [
+          { id: 'c1', code: 'SPICORA10', type: 'PERCENTAGE', value: 10, usedCount: 0, isActive: true },
+          { id: 'c2', code: 'WELCOME50', type: 'FIXED', value: 50, usedCount: 0, isActive: true },
+        ] as T,
+      };
+    }
+    if (pathname === '/admin/inventory') return { data: [] as T };
+    if (pathname === '/admin/reviews') return { data: [] as T };
+    if (pathname === '/admin/settings') {
+      return { data: { settings: [], paymentGateway: { configured: false, missingKeys: ['PAYMOB_API_KEY'] } } as T };
+    }
+    if (pathname === '/admin/users') {
+      return { data: { users: users.map((u) => ({ ...sanitizeUser(u), role: { name: u.role } })), roles: [] } as T };
+    }
+    return { data: [] as T };
+  }
+
+  throw new Error('Action not available in static preview mode');
 }

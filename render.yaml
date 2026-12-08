@@ -1,10 +1,9 @@
 services:
   - type: web
-    name: spicora-api
+    name: spicora-fullstack
     runtime: node
-    rootDir: apps/api
-    buildCommand: npm install && npx prisma generate && npm run build
-    startCommand: npx prisma migrate deploy && npm run start
+    buildCommand: npm install && npm run db:generate && npm run build
+    startCommand: npx --workspace=apps/api prisma migrate deploy && npm run db:seed && npm run start --workspace=apps/api
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
@@ -38,4 +37,4 @@ services:
 
 databases:
   - name: spicora-db
-    plan: starter
+    plan: free
